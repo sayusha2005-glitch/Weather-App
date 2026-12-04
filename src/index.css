@@ -1,0 +1,367 @@
+
+:root {
+  --text: #76535d;
+  --text-h: #51343e;
+  --bg: #fff7f8;
+  --surface: #ffffff;
+  --border: #f0d2dc;
+  --accent: #c45d7a;
+  --accent-hover: #a94463;
+  --soft-pink: #f4dce3;
+  --shadow: 0 10px 30px rgba(196, 93, 122, 0.14);
+
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme="dark"] {
+  --text: #e8cbd4;
+  --text-h: #fff0f4;
+  --bg: #241820;
+  --surface: #35232c;
+  --border: #583744;
+  --accent: #e9a8b8;
+  --accent-hover: #f2c1ce;
+  --soft-pink: #583744;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100vh;
+  margin: 0 auto;
+}
+
+h1, h2, h3 {
+  color: var(--text-h);
+}
+
+p {
+  line-height: 1.7;
+}
+
+nav {
+  padding: 18px 30px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--accent-hover);
+}
+
+.weather-app {
+  min-height: 100vh;
+  padding: 35px clamp(20px, 5vw, 65px);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.app-header h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.theme-toggle,
+.unit-toggle,
+button {
+  font: inherit;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-h);
+  border-radius: 30px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.theme-toggle:hover,
+.unit-toggle:hover {
+  background: var(--soft-pink);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 35px;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+select {
+  font: inherit;
+  color: var(--text-h);
+  min-width: 220px;
+  min-height: 45px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.weather-content {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 22px;
+  max-width: 950px;
+  margin: auto;
+}
+
+.temperature-card,
+.weather-details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.temperature-card:hover,
+.weather-details:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(196, 93, 122, 0.18);
+}
+
+.temperature-card {
+  min-height: 300px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.temperature-card h2 {
+  color: var(--text-h);
+}
+
+.temperature {
+  color: var(--accent);
+  font-size: clamp(50px, 8vw, 76px);
+  font-weight: 700;
+  line-height: 1;
+  margin-top: 18px;
+}
+
+.weather-details {
+  padding: 28px;
+}
+
+.weather-details h2 {
+  margin-bottom: 18px;
+  color: var(--accent);
+}
+
+.weather-details p {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-h);
+}
+
+.weather-details p:last-child {
+  border-bottom: none;
+}
+
+.weather-details span {
+  color: var(--text);
+}
+
+.loading {
+  text-align: center;
+  margin-top: 60px;
+  color: var(--accent);
+}
+
+.about-page {
+  padding: 40px clamp(20px, 5vw, 65px);
+}
+
+.about-page h1,
+.about-page h2 {
+  color: var(--accent);
+}
+
+.about-page h2 {
+  margin-top: 30px;
+}
+
+.about-page ul {
+  padding-left: 25px;
+}
+
+.about-page li {
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+.contact-page {
+  padding: 40px clamp(20px, 5vw, 65px);
+}
+
+.contact-page h1 {
+  color: var(--accent);
+}
+
+.contact-page form {
+  max-width: 550px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.contact-page label {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.contact-page input,
+.contact-page textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-h);
+  font: inherit;
+}
+
+.contact-page textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.contact-page button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.contact-page button:hover {
+  background: var(--accent-hover);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .app-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .app-header h1 {
+    font-size: 32px;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  select {
+    width: 100%;
+  }
+
+  .weather-content {
+    grid-template-columns: 1fr;
+  }
+
+  .temperature-card {
+    min-height: 220px;
+  }
+
+  .weather-details {
+    padding: 20px;
+  }
+
+  nav {
+    padding: 16px;
+  }
+
+  nav ul {
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 400px) {
+  .weather-app {
+    padding: 25px 15px;
+  }
+
+  .weather-details p {
+    font-size: 14px;
+  }
+
+  .theme-toggle,
+  .unit-toggle {
+    padding: 9px 13px;
+  }
+}

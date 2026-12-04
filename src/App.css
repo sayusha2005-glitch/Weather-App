@@ -1,0 +1,133 @@
+
+/* Navigation Bar */
+nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 5%;
+  box-shadow: var(--shadow);
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav a {
+  color: var(--text-h);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* About Page */
+.about-page,
+.contact-page {
+  max-width: 850px;
+  margin: 60px auto;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+}
+
+.about-page h1,
+.contact-page h1 {
+  text-align: center;
+  font-size: 36px;
+  margin-top: 0;
+}
+
+.about-page p,
+.contact-page > p {
+  line-height: 1.8;
+  text-align: center;
+}
+
+.about-page h2 {
+  margin-top: 28px;
+}
+
+.about-page ul {
+  line-height: 2;
+}
+
+/* Contact Form */
+.contact-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.contact-page label {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.contact-page input,
+.contact-page textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+}
+
+.contact-page textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.contact-page button {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contact-page button:hover {
+  background: var(--accent-hover);
+}
+
+.error {
+  color: #ef4444;
+  text-align: center;
+  margin-top: 24px;
+}
+
+/* Responsive Layout */
+@media (max-width: 600px) {
+  nav ul {
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  .about-page,
+  .contact-page {
+    margin: 24px 16px;
+    padding: 22px;
+  }
+
+  .about-page h1,
+  .contact-page h1 {
+    font-size: 28px;
+  }
+}
